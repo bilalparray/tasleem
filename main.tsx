@@ -156,7 +156,14 @@ function App(){
       <p>© {new Date().getFullYear()} {brand.name}</p>
       <a href="#home">Back to top ↑</a>
     </div>
-  </footer></>
+  </footer>
+  <WhatsApp className="floating-whatsapp">
+    <span className="sr-only">Chat with TASLEEM on WhatsApp</span>
+    <svg aria-hidden="true" viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M5 22A12.5 12.5 0 1 1 10 27L3 29Z"/>
+      <path fill="currentColor" stroke="none" d="M10 9q2-2 3 0l1.5 3.5-2 2.2q1.6 3 5 4.4l2-2.3 4 2q.4 3.6-3.6 4C14 22 8 16 9 11Z"/>
+    </svg>
+  </WhatsApp></>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
 
