@@ -7,6 +7,19 @@ const link = (name:string) => '#'+name.toLowerCase().replace(' ','-')
 function Logo(){
   return <a className="logo" href="#home">{brand.logo?<img src={brand.logo} alt={brand.name}/>:brand.name}</a>
 }
+function WhatsApp({children,message='',className='button',onClick}:{
+  children:React.ReactNode
+  message?:string
+  className?:string
+  onClick?:()=>void
+}){
+  const url = new URL('https://wa.me/'+brand.whatsapp)
+  if(message) url.searchParams.set('text',message)
+  return <a className={className} href={url.href} onClick={onClick} target="_blank" rel="noopener noreferrer">{children}</a>
+}
+function DesignEnquiry({title}:{title:string}){
+  return <WhatsApp className="under" message={`Hello TASLEEM, I'd like to enquire about the ${title} design.`}>Enquire About This Design ↗</WhatsApp>
+}
 function Instagram({children,className='button'}:{children:React.ReactNode,className?:string}){
   return <a className={className} href={brand.instagram} target="_blank" rel="noopener noreferrer">{children}</a>
 }
@@ -31,7 +44,7 @@ function Header(){
   return <header className={open||scrolled?'solid':''} onKeyDown={e=>{if(e.key==='Escape')setOpen(false)}}>
     <Logo/>
     <div className={open?'menu shown':'menu'}><Navigation close={()=>setOpen(false)}/></div>
-    <a className="button outline" href="#contact" onClick={()=>setOpen(false)}>Enquire Now <span>↗</span></a>
+    <WhatsApp className="button outline" onClick={()=>setOpen(false)}>Enquire Now <span>↗</span></WhatsApp>
     <button className="toggle" aria-label="Toggle navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'×':'☰'}</button>
   </header>
 }
@@ -48,7 +61,7 @@ function Lookbook(){
         <button className="block w-full" aria-label={'Preview '+item.title} onClick={()=>{setIndex(i);dialog.current?.showModal()}}>
           <Photo name={item.image} alt={item.title}/><h3>{item.title}</h3>
         </button>
-        <Instagram className="under">Enquire About This Design ↗</Instagram>
+        <DesignEnquiry title={item.title}/>
       </article>)}
     </div>
     <dialog ref={dialog} aria-label="Design preview" onKeyDown={e=>{
@@ -62,7 +75,7 @@ function Lookbook(){
         <h3 aria-live="polite">{current.title}</h3>
         <button aria-label="Next" onClick={()=>move(1)}>→</button>
       </div>
-      <Instagram className="under">Enquire About This Design ↗</Instagram>
+      <DesignEnquiry title={current.title}/>
     </dialog>
   </section>
 }
@@ -114,7 +127,7 @@ function App(){
           <li>Discuss your preferred design and embroidery.</li>
           <li>Finalise the details with TASLEEM.</li>
         </ol>
-        <Instagram>Start Your Custom Order ↗</Instagram>
+        <WhatsApp message="Hello TASLEEM, I'd like to discuss a customised outfit.">Start Your Custom Order ↗</WhatsApp>
       </div>
       <Photo name="craft8" alt="Pink floral embroidery"/>
     </section>
@@ -128,12 +141,21 @@ function App(){
       <small>Based in {brand.location}</small>
       <h2>Let's Create Something Beautiful.</h2>
       <Instagram className="under">Instagram · {brand.handle}</Instagram>
-      <div className="mt-9"><Instagram>Get in Touch ↗</Instagram></div>
+      <div className="mt-9"><WhatsApp>Get in Touch on WhatsApp ↗</WhatsApp></div>
     </section>
-  </main><footer className="text-center py-14">
-    <Logo/><p>Customised Clothing &amp; Handcrafted Embroidery</p>
-    <Navigation/><Instagram className="under">Instagram ↗</Instagram>
-    <p className="mt-6">© {new Date().getFullYear()} TASLEEM</p>
+  </main><footer>
+    <div className="footer-main">
+      <div><Logo/><p>Customised Clothing &amp; Handcrafted Embroidery</p></div>
+      <Navigation/>
+      <div className="footer-links">
+        <WhatsApp className="under">WhatsApp ↗</WhatsApp>
+        <Instagram className="under">Instagram ↗</Instagram>
+      </div>
+    </div>
+    <div className="footer-base">
+      <p>© {new Date().getFullYear()} {brand.name}</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
   </footer></>
 }
 createRoot(document.getElementById('root')!).render(<App/>)

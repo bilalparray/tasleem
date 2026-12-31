@@ -1,0 +1,122 @@
+diff --git a/brand.ts b/brand.ts
+index 6b0bc2d..e18df86 100644
+--- a/brand.ts
++++ b/brand.ts
+@@ -1,5 +1,6 @@
+ export const brand = {
+   name: 'TASLEEM',
++  whatsapp: '919622803226',
+   instagram: 'https://www.instagram.com/_tassleem/',
+   handle: '@_tassleem',
+   location: 'Kashmir, India',
+diff --git a/main.tsx b/main.tsx
+index 7d2acc1..c823d89 100644
+--- a/main.tsx
++++ b/main.tsx
+@@ -7,6 +7,19 @@ const link = (name:string) => '#'+name.toLowerCase().replace(' ','-')
+ function Logo(){
+   return <a className="logo" href="#home">{brand.logo?<img src={brand.logo} alt={brand.name}/>:brand.name}</a>
+ }
++function WhatsApp({children,message='',className='button',onClick}:{
++  children:React.ReactNode
++  message?:string
++  className?:string
++  onClick?:()=>void
++}){
++  const url = new URL('https://wa.me/'+brand.whatsapp)
++  if(message) url.searchParams.set('text',message)
++  return <a className={className} href={url.href} onClick={onClick} target="_blank" rel="noopener noreferrer">{children}</a>
++}
++function DesignEnquiry({title}:{title:string}){
++  return <WhatsApp className="under" message={`Hello TASLEEM, I'd like to enquire about the ${title} design.`}>Enquire About This Design ↗</WhatsApp>
++}
+ function Instagram({children,className='button'}:{children:React.ReactNode,className?:string}){
+   return <a className={className} href={brand.instagram} target="_blank" rel="noopener noreferrer">{children}</a>
+ }
+@@ -31,7 +44,7 @@ function Header(){
+   return <header className={open||scrolled?'solid':''} onKeyDown={e=>{if(e.key==='Escape')setOpen(false)}}>
+     <Logo/>
+     <div className={open?'menu shown':'menu'}><Navigation close={()=>setOpen(false)}/></div>
+-    <a className="button outline" href="#contact" onClick={()=>setOpen(false)}>Enquire Now <span>↗</span></a>
++    <WhatsApp className="button outline" onClick={()=>setOpen(false)}>Enquire Now <span>↗</span></WhatsApp>
+     <button className="toggle" aria-label="Toggle navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'×':'☰'}</button>
+   </header>
+ }
+@@ -48,7 +61,7 @@ function Lookbook(){
+         <button className="block w-full" aria-label={'Preview '+item.title} onClick={()=>{setIndex(i);dialog.current?.showModal()}}>
+           <Photo name={item.image} alt={item.title}/><h3>{item.title}</h3>
+         </button>
+-        <Instagram className="under">Enquire About This Design ↗</Instagram>
++        <DesignEnquiry title={item.title}/>
+       </article>)}
+     </div>
+     <dialog ref={dialog} aria-label="Design preview" onKeyDown={e=>{
+@@ -62,7 +75,7 @@ function Lookbook(){
+         <h3 aria-live="polite">{current.title}</h3>
+         <button aria-label="Next" onClick={()=>move(1)}>→</button>
+       </div>
+-      <Instagram className="under">Enquire About This Design ↗</Instagram>
++      <DesignEnquiry title={current.title}/>
+     </dialog>
+   </section>
+ }
+@@ -114,7 +127,7 @@ function App(){
+           <li>Discuss your preferred design and embroidery.</li>
+           <li>Finalise the details with TASLEEM.</li>
+         </ol>
+-        <Instagram>Start Your Custom Order ↗</Instagram>
++        <WhatsApp message="Hello TASLEEM, I'd like to discuss a customised outfit.">Start Your Custom Order ↗</WhatsApp>
+       </div>
+       <Photo name="craft8" alt="Pink floral embroidery"/>
+     </section>
+@@ -128,12 +141,21 @@ function App(){
+       <small>Based in {brand.location}</small>
+       <h2>Let's Create Something Beautiful.</h2>
+       <Instagram className="under">Instagram · {brand.handle}</Instagram>
+-      <div className="mt-9"><Instagram>Get in Touch ↗</Instagram></div>
++      <div className="mt-9"><WhatsApp>Get in Touch on WhatsApp ↗</WhatsApp></div>
+     </section>
+-  </main><footer className="text-center py-14">
+-    <Logo/><p>Customised Clothing &amp; Handcrafted Embroidery</p>
+-    <Navigation/><Instagram className="under">Instagram ↗</Instagram>
+-    <p className="mt-6">© {new Date().getFullYear()} TASLEEM</p>
++  </main><footer>
++    <div className="footer-main">
++      <div><Logo/><p>Customised Clothing &amp; Handcrafted Embroidery</p></div>
++      <Navigation/>
++      <div className="footer-links">
++        <WhatsApp className="under">WhatsApp ↗</WhatsApp>
++        <Instagram className="under">Instagram ↗</Instagram>
++      </div>
++    </div>
++    <div className="footer-base">
++      <p>© {new Date().getFullYear()} {brand.name}</p>
++      <a href="#home">Back to top ↑</a>
++    </div>
+   </footer></>
+ }
+ createRoot(document.getElementById('root')!).render(<App/>)
+diff --git a/style.css b/style.css
+index a83fb04..dc22417 100644
+--- a/style.css
++++ b/style.css
+@@ -9,7 +9,18 @@ header{position:fixed;inset:0 0 auto;z-index:5;height:80px;display:flex;align-it
+ .logo img{height:60px}
+ nav{display:flex;gap:3vw;font-size:14px}
+ nav a:hover,.under:hover{color:var(--gold)}
+-footer nav{justify-content:center;flex-wrap:wrap;margin:28px 0}
++footer{padding:0 7%;color:var(--green)}
++.footer-main,.footer-base,.footer-links{display:flex;align-items:center;justify-content:space-between;gap:24px}
++.footer-main{padding:64px 0;flex-wrap:wrap}
++footer .logo{font-size:34px}
++.footer-main p{font:italic 20px var(--serif);margin-top:8px}
++footer nav{flex-wrap:wrap;gap:22px}
++.footer-base{border-top:1px solid #a89b6866;padding:22px 0;font-size:12px;letter-spacing:.08em}
++.footer-base a:hover{color:var(--wine)}
++@media(max-width:767px){
++  .footer-main{flex-direction:column;text-align:center;padding:44px 0;gap:32px}
++  footer nav{justify-content:center;gap:14px 22px}
++}
+ .button{display:inline-flex;align-items:center;justify-content:center;gap:20px;background:var(--wine);color:var(--ivory);font-size:14px;font-weight:500;padding:0 25px;min-height:51px;border:1px solid transparent}
+ .button span{font-size:20px}
+ .outline{background:transparent;border-color:currentColor;color:inherit}

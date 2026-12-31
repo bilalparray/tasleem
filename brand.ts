@@ -1,5 +1,6 @@
 export const brand = {
   name: 'TASLEEM',
+  whatsapp: '919622803226',
   instagram: 'https://www.instagram.com/_tassleem/',
   handle: '@_tassleem',
   location: 'Kashmir, India',

@@ -9,7 +9,18 @@ header{position:fixed;inset:0 0 auto;z-index:5;height:80px;display:flex;align-it
 .logo img{height:60px}
 nav{display:flex;gap:3vw;font-size:14px}
 nav a:hover,.under:hover{color:var(--gold)}
-footer nav{justify-content:center;flex-wrap:wrap;margin:28px 0}
+footer{padding:0 7%;color:var(--green)}
+.footer-main,.footer-base,.footer-links{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.footer-main{padding:64px 0;flex-wrap:wrap}
+footer .logo{font-size:34px}
+.footer-main p{font:italic 20px var(--serif);margin-top:8px}
+footer nav{flex-wrap:wrap;gap:22px}
+.footer-base{border-top:1px solid #a89b6866;padding:22px 0;font-size:12px;letter-spacing:.08em}
+.footer-base a:hover{color:var(--wine)}
+@media(max-width:767px){
+  .footer-main{flex-direction:column;text-align:center;padding:44px 0;gap:32px}
+  footer nav{justify-content:center;gap:14px 22px}
+}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:20px;background:var(--wine);color:var(--ivory);font-size:14px;font-weight:500;padding:0 25px;min-height:51px;border:1px solid transparent}
 .button span{font-size:20px}
 .outline{background:transparent;border-color:currentColor;color:inherit}
